@@ -1,11 +1,8 @@
-use std::collections::HashMap;
 use std::cmp::Reverse;
+use std::collections::HashMap;
 
 fn part1(input: &str) -> u64 {
-    let id_array: Vec<u64> = input
-    .lines()
-    .map(|x| x.parse::<u64>().unwrap())
-    .collect();
+    let id_array: Vec<u64> = input.lines().map(|x| x.parse::<u64>().unwrap()).collect();
     let mut id_hashmap = HashMap::<u64, u64>::new();
     for id in id_array {
         let current_count = id_hashmap.entry(id).or_insert(0);
@@ -29,10 +26,7 @@ fn part1(input: &str) -> u64 {
 }
 
 fn part2(input: &str) -> u64 {
-    let id_array: Vec<u64> = input
-    .lines()
-    .map(|x| x.parse::<u64>().unwrap())
-    .collect();
+    let id_array: Vec<u64> = input.lines().map(|x| x.parse::<u64>().unwrap()).collect();
     let mut id_hashmap = HashMap::<u64, u64>::new();
     for id in id_array {
         let current_count = id_hashmap.entry(id).or_insert(0);
@@ -56,8 +50,8 @@ fn part2(input: &str) -> u64 {
 }
 
 fn main() {
-    let input = std::fs::read_to_string("inputs/01.txt")
-        .expect("Input missing: get the input file");
+    let input =
+        std::fs::read_to_string("inputs/01.txt").expect("Input missing: get the input file");
     println!("Part 1: {}", part1(&input));
     println!("Part 2: {}", part2(&input));
 }

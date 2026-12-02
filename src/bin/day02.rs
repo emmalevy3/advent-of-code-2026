@@ -9,46 +9,46 @@ fn part1(input: &str) -> i64 {
     for instruction in program_array {
         match instruction {
             'r' => {
-                distance += 6-current_location;
+                distance += 6 - current_location;
                 current_location = 0;
             }
             'o' => {
-                if (1-current_location).is_negative() || (1-current_location == 0) {
-                    distance += 7-current_location;
+                if (1 - current_location).is_negative() || (1 - current_location == 0) {
+                    distance += 7 - current_location;
                 } else {
-                    distance += 1-current_location;
+                    distance += 1 - current_location;
                 };
                 current_location = 1;
             }
             'y' => {
-                if (2-current_location).is_negative() || (2-current_location == 0) {
-                    distance += 8-current_location;
+                if (2 - current_location).is_negative() || (2 - current_location == 0) {
+                    distance += 8 - current_location;
                 } else {
-                    distance += 2-current_location;
+                    distance += 2 - current_location;
                 };
                 current_location = 2;
             }
             'g' => {
-                if (3-current_location).is_negative() || (3-current_location == 0) {
-                    distance += 9-current_location;
+                if (3 - current_location).is_negative() || (3 - current_location == 0) {
+                    distance += 9 - current_location;
                 } else {
-                    distance += 3-current_location;
+                    distance += 3 - current_location;
                 };
                 current_location = 3;
             }
             'b' => {
-                if (4-current_location).is_negative() || (4-current_location == 0) {
-                    distance += 10-current_location;
+                if (4 - current_location).is_negative() || (4 - current_location == 0) {
+                    distance += 10 - current_location;
                 } else {
-                    distance += 4-current_location;
+                    distance += 4 - current_location;
                 };
                 current_location = 4;
             }
             'v' => {
-                if (5-current_location).is_negative() || (5-current_location == 0) {
-                    distance += 11-current_location;
+                if (5 - current_location).is_negative() || (5 - current_location == 0) {
+                    distance += 11 - current_location;
                 } else {
-                    distance += 5-current_location;
+                    distance += 5 - current_location;
                 };
                 current_location = 5;
             }
@@ -84,9 +84,16 @@ fn part2(input: &str) -> i64 {
                 for (index, color) in red_pattern.clone().into_iter().enumerate() {
                     if instruction_hashmap.contains_key(&color) {
                         let index_i64: i64 = index.try_into().unwrap();
-                        distance += 6-index_i64;
-                        current_location = pattern.iter().position(|&colorvalue| colorvalue == color).unwrap().try_into().unwrap();
-                        let Entry::Occupied(mut count) = instruction_hashmap.entry(color) else { panic!() };
+                        distance += 6 - index_i64;
+                        current_location = pattern
+                            .iter()
+                            .position(|&colorvalue| colorvalue == color)
+                            .unwrap()
+                            .try_into()
+                            .unwrap();
+                        let Entry::Occupied(mut count) = instruction_hashmap.entry(color) else {
+                            panic!()
+                        };
                         if *count.get() == 1 {
                             count.remove();
                         } else {
@@ -98,12 +105,20 @@ fn part2(input: &str) -> i64 {
                     }
                 }
             }
-            1 => for (index, color) in orange_pattern.clone().into_iter().enumerate() {
+            1 => {
+                for (index, color) in orange_pattern.clone().into_iter().enumerate() {
                     if instruction_hashmap.contains_key(&color) {
                         let index_i64: i64 = index.try_into().unwrap();
-                        distance += 6-index_i64;
-                        current_location = pattern.iter().position(|&colorvalue| colorvalue == color).unwrap().try_into().unwrap();
-                        let Entry::Occupied(mut count) = instruction_hashmap.entry(color) else { panic!() };
+                        distance += 6 - index_i64;
+                        current_location = pattern
+                            .iter()
+                            .position(|&colorvalue| colorvalue == color)
+                            .unwrap()
+                            .try_into()
+                            .unwrap();
+                        let Entry::Occupied(mut count) = instruction_hashmap.entry(color) else {
+                            panic!()
+                        };
                         if *count.get() == 1 {
                             count.remove();
                         } else {
@@ -114,12 +129,21 @@ fn part2(input: &str) -> i64 {
                         continue;
                     }
                 }
-            2 => for (index, color) in yellow_pattern.clone().into_iter().enumerate() {
+            }
+            2 => {
+                for (index, color) in yellow_pattern.clone().into_iter().enumerate() {
                     if instruction_hashmap.contains_key(&color) {
                         let index_i64: i64 = index.try_into().unwrap();
-                        distance += 6-index_i64;
-                        current_location = pattern.iter().position(|&colorvalue| colorvalue == color).unwrap().try_into().unwrap();
-                        let Entry::Occupied(mut count) = instruction_hashmap.entry(color) else { panic!() };
+                        distance += 6 - index_i64;
+                        current_location = pattern
+                            .iter()
+                            .position(|&colorvalue| colorvalue == color)
+                            .unwrap()
+                            .try_into()
+                            .unwrap();
+                        let Entry::Occupied(mut count) = instruction_hashmap.entry(color) else {
+                            panic!()
+                        };
                         if *count.get() == 1 {
                             count.remove();
                         } else {
@@ -130,12 +154,21 @@ fn part2(input: &str) -> i64 {
                         continue;
                     }
                 }
-            3 => for (index, color) in green_pattern.clone().into_iter().enumerate() {
+            }
+            3 => {
+                for (index, color) in green_pattern.clone().into_iter().enumerate() {
                     if instruction_hashmap.contains_key(&color) {
                         let index_i64: i64 = index.try_into().unwrap();
-                        distance += 6-index_i64;
-                        current_location = pattern.iter().position(|&colorvalue| colorvalue == color).unwrap().try_into().unwrap();
-                        let Entry::Occupied(mut count) = instruction_hashmap.entry(color) else { panic!() };
+                        distance += 6 - index_i64;
+                        current_location = pattern
+                            .iter()
+                            .position(|&colorvalue| colorvalue == color)
+                            .unwrap()
+                            .try_into()
+                            .unwrap();
+                        let Entry::Occupied(mut count) = instruction_hashmap.entry(color) else {
+                            panic!()
+                        };
                         if *count.get() == 1 {
                             count.remove();
                         } else {
@@ -146,12 +179,21 @@ fn part2(input: &str) -> i64 {
                         continue;
                     }
                 }
-            4 => for (index, color) in blue_pattern.clone().into_iter().enumerate() {
+            }
+            4 => {
+                for (index, color) in blue_pattern.clone().into_iter().enumerate() {
                     if instruction_hashmap.contains_key(&color) {
                         let index_i64: i64 = index.try_into().unwrap();
-                        distance += 6-index_i64;
-                        current_location = pattern.iter().position(|&colorvalue| colorvalue == color).unwrap().try_into().unwrap();
-                        let Entry::Occupied(mut count) = instruction_hashmap.entry(color) else { panic!() };
+                        distance += 6 - index_i64;
+                        current_location = pattern
+                            .iter()
+                            .position(|&colorvalue| colorvalue == color)
+                            .unwrap()
+                            .try_into()
+                            .unwrap();
+                        let Entry::Occupied(mut count) = instruction_hashmap.entry(color) else {
+                            panic!()
+                        };
                         if *count.get() == 1 {
                             count.remove();
                         } else {
@@ -162,12 +204,21 @@ fn part2(input: &str) -> i64 {
                         continue;
                     }
                 }
-            5 => for (index, color) in violet_pattern.clone().into_iter().enumerate() {
+            }
+            5 => {
+                for (index, color) in violet_pattern.clone().into_iter().enumerate() {
                     if instruction_hashmap.contains_key(&color) {
                         let index_i64: i64 = index.try_into().unwrap();
-                        distance += 6-index_i64;
-                        current_location = pattern.iter().position(|&colorvalue| colorvalue == color).unwrap().try_into().unwrap();
-                        let Entry::Occupied(mut count) = instruction_hashmap.entry(color) else { panic!() };
+                        distance += 6 - index_i64;
+                        current_location = pattern
+                            .iter()
+                            .position(|&colorvalue| colorvalue == color)
+                            .unwrap()
+                            .try_into()
+                            .unwrap();
+                        let Entry::Occupied(mut count) = instruction_hashmap.entry(color) else {
+                            panic!()
+                        };
                         if *count.get() == 1 {
                             count.remove();
                         } else {
@@ -178,6 +229,7 @@ fn part2(input: &str) -> i64 {
                         continue;
                     }
                 }
+            }
             _ => {
                 println!("non-matching location found");
             }
@@ -188,8 +240,8 @@ fn part2(input: &str) -> i64 {
 }
 
 fn main() {
-    let input = std::fs::read_to_string("inputs/02.txt")
-        .expect("Input missing: get the input file");
+    let input =
+        std::fs::read_to_string("inputs/02.txt").expect("Input missing: get the input file");
     println!("Part 1: {}", part1(&input));
     println!("Part 2: {}", part2(&input));
 }
@@ -204,10 +256,10 @@ mod tests {
 
     #[test]
     fn test_part1() {
-        assert_eq!(part1(&example()), 16); 
+        assert_eq!(part1(&example()), 16);
     }
     #[test]
     fn test_part2() {
-        assert_eq!(part2(&example()), 33); 
+        assert_eq!(part2(&example()), 33);
     }
 }
