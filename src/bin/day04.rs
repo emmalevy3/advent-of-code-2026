@@ -1,16 +1,17 @@
 use itertools::Itertools;
 fn part1(input: &str) -> usize {
-    const LETTERS: [char; 6] = ['r','o','y','g','b','v'];
+    const LETTERS: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
     let mut instruction_count = 0;
     for line in input.lines() {
-        let mut pattern:String = String::new();
-        'outer:for x in 1..=(line.len()) {
-            //let perms = LETTERS.iter().map(|x| x.to_string()).permutations(x).map(|v| v.join(""));
-            let perms = std::iter::repeat_n(LETTERS.iter(),x).multi_cartesian_product().map(|v| v.into_iter().join(""));
+        let mut pattern: String = String::new();
+        'outer: for x in 1..=(line.len()) {
+            let perms = std::iter::repeat_n(LETTERS.iter(), x)
+                .multi_cartesian_product()
+                .map(|v| v.into_iter().join(""));
             for permutation in perms {
                 if instruction_checker(permutation.as_str(), line) {
                     pattern = permutation.clone();
-                    break 'outer
+                    break 'outer;
                 }
             }
         }
@@ -27,7 +28,7 @@ fn instruction_checker(pattern: &str, barcode: &str) -> bool {
             index
         };
         if barcode_char == '?' || Some(barcode_char) == pattern.chars().nth(pattern_char_index) {
-            continue
+            continue;
         } else {
             return false;
         }
@@ -42,8 +43,11 @@ fn instruction_checker_soft(pattern: &str, barcode: &str) -> bool {
         } else {
             index
         };
-        if barcode_char == '?' || pattern.chars().nth(pattern_char_index) == Some('?') || Some(barcode_char) == pattern.chars().nth(pattern_char_index) {
-            continue
+        if barcode_char == '?'
+            || pattern.chars().nth(pattern_char_index) == Some('?')
+            || Some(barcode_char) == pattern.chars().nth(pattern_char_index)
+        {
+            continue;
         } else {
             return false;
         }
@@ -52,14 +56,19 @@ fn instruction_checker_soft(pattern: &str, barcode: &str) -> bool {
 }
 
 fn part2(input: &str) -> usize {
-    const LETTERS: [char; 6] = ['r','o','y','g','b','v'];
-    let mut real_input:String = String::new();
+    let mut real_input: String = String::new();
     for line in input.lines() {
         real_input.push_str(line);
     }
     for x in 2..=(real_input.len()) {
-        if instruction_checker_soft(&real_input[..real_input.char_indices().nth(x).map_or(real_input.len(), |(idx, _)| idx)], &real_input) {
-            return x
+        if instruction_checker_soft(
+            &real_input[..real_input
+                .char_indices()
+                .nth(x)
+                .map_or(real_input.len(), |(idx, _)| idx)],
+            &real_input,
+        ) {
+            return x;
         }
     }
     panic!()
@@ -75,13 +84,13 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
-    
+
     fn example() -> String {
         std::fs::read_to_string("inputs/04-example.txt").unwrap() // replace 00 with the day number
     }
     #[test]
     fn test_function() {
-        assert_eq!(instruction_checker_soft("?ro","rro??"),true);
+        assert_eq!(instruction_checker_soft("?ro", "rro??"), true);
     }
     #[test]
     fn test_part1() {
