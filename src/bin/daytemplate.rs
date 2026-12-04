@@ -1,10 +1,10 @@
 fn part1(input: &str) -> u64 {
-    let mut part1_answer = 1;
+    let part1_answer = 1;
     part1_answer
 }
 
 fn part2(input: &str) -> u64 {
-    let mut part2_answer = 1;
+    let part2_answer = 1;
     part2_answer
 }
 

@@ -10,12 +10,12 @@ fn part1(input: &str) -> u64 {
         }
     }
     for (tree_row, tree_col) in &tree_hashset {
-        let mut matching_trees: HashSet<_> = tree_hashset
+        let matching_trees: HashSet<_> = tree_hashset
             .clone()
             .into_iter()
             .filter(|(row, col)| tree_row == row && tree_col < col)
             .collect();
-        for (top_right_tree_row, top_right_tree_col) in matching_trees {
+        for (_top_right_tree_row, top_right_tree_col) in matching_trees {
             let side_length = top_right_tree_col - tree_col;
             if tree_hashset.contains(&(tree_row + side_length, *tree_col))
                 && tree_hashset.contains(&(tree_row + side_length, top_right_tree_col))
@@ -38,7 +38,7 @@ fn part2(input: &str) -> i64 {
         }
     }
     for (tree_row, tree_col) in &tree_hashset {
-        let mut matching_trees: HashSet<_> = tree_hashset
+        let matching_trees: HashSet<_> = tree_hashset
             .clone()
             .into_iter()
             .filter(|(row, col)| tree_row <= row && tree_col < col)
