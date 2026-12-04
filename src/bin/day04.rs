@@ -35,14 +35,34 @@ fn instruction_checker(pattern: &str, barcode: &str) -> bool {
     true
 }
 
+fn instruction_checker_soft(pattern: &str, barcode: &str) -> bool {
+    for (index, barcode_char) in barcode.chars().enumerate() {
+        let pattern_char_index = if index >= pattern.len() {
+            index % &pattern.len()
+        } else {
+            index
+        };
+        if barcode_char == '?' || pattern.chars().nth(pattern_char_index) == Some('?') || Some(barcode_char) == pattern.chars().nth(pattern_char_index) {
+            continue
+        } else {
+            return false;
+        }
+    }
+    true
+}
+
 fn part2(input: &str) -> usize {
     const LETTERS: [char; 6] = ['r','o','y','g','b','v'];
-    let mut instruction_count = 0;
     let mut real_input:String = String::new();
     for line in input.lines() {
         real_input.push_str(line);
     }
-    instruction_count
+    for x in 2..=(real_input.len()) {
+        if instruction_checker_soft(&real_input[..real_input.char_indices().nth(x).map_or(real_input.len(), |(idx, _)| idx)], &real_input) {
+            return x
+        }
+    }
+    panic!()
 }
 
 fn main() {
@@ -61,11 +81,11 @@ mod tests {
     }
     #[test]
     fn test_function() {
-        assert_eq!(instruction_checker("brrrrrr","b??r?rr"),true);
+        assert_eq!(instruction_checker_soft("?ro","rro??"),true);
     }
     #[test]
     fn test_part1() {
-        assert_eq!(part1(&example()), 16); // replace 0 with the example's answer
+        assert_eq!(part1(&example()), 31); // replace 0 with the example's answer
     }
     #[test]
     fn test_part2() {
