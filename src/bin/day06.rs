@@ -1,6 +1,4 @@
-use std::{
-    collections::{HashMap, HashSet},
-};
+use std::collections::{HashMap, HashSet};
 
 fn interpret_connection(input_line: &str, connections_hashset: &mut HashSet<(i64, i64)>) {
     let split_line: Vec<&str> = input_line.split("-").collect();
@@ -69,7 +67,7 @@ fn find_central_square_looper(
     edges: Vec<i64>,
     connections_hashset: &mut HashSet<(i64, i64)>,
     connections_hashmap: &mut HashMap<i64, HashSet<i64>>,
-    mut connections_count_hashmap: &mut HashMap<i64, i64>,
+    connections_count_hashmap: &mut HashMap<i64, i64>,
 ) -> i64 {
     if connections_count_hashmap.len() > 24 {
         for corner in corners {
@@ -81,7 +79,7 @@ fn find_central_square_looper(
         update_hashmaps(
             connections_hashset,
             connections_hashmap,
-            &mut connections_count_hashmap,
+            connections_count_hashmap,
         );
         find_central_square_looper(
             find_corners(&connections_count_hashmap),
